@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Security vulnerability
+    url: https://github.com/Torgh/sprinttavern/security/advisories/new
+    about: Report it privately, not in a public issue.
+  - name: Manual
+    url: https://github.com/Torgh/sprinttavern/wiki
+    about: How to play, host and develop Sprint Tavern.

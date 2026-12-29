@@ -9,7 +9,7 @@ Thank you for helping! Bug reports, new heroes and small fixes are all welcome.
 
 ## Setting up
 
-You need Node.js 24 (22.19 or newer also works).
+You need Node.js 26 (22.19 or newer also works).
 
 ```bash
 npm install

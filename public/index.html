@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Sprint Tavern</title>
+    <meta name="description" content="Planning poker with the feel of a fantasy card game." />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="/style.css" />
+    <script type="module" src="/app.js"></script>
+  </head>
+  <body>
+    <main id="home" class="home" hidden>
+      <section class="niche" aria-hidden="true">
+        <div class="arch"><img id="niche-hero" src="/heroes/badger.svg" alt="" /></div>
+        <div class="ledge"></div>
+        <div class="plinth">
+          <p id="niche-name" class="niche-name"></p>
+          <p id="niche-title" class="niche-title"></p>
+          <p id="niche-line" class="niche-line"></p>
+        </div>
+      </section>
+      <section class="welcome">
+        <p class="brand">Sprint Tavern</p>
+        <h1>Who walks in?</h1>
+        <form id="join-form" autocomplete="off">
+          <fieldset id="heroes" class="heroes">
+            <legend>Choose a regular</legend>
+          </fieldset>
+          <div class="fields">
+            <div class="field">
+              <label for="tag">Your tag</label>
+              <input id="tag" name="tag" maxlength="20" required placeholder="e.g. Grumpy Badger" />
+            </div>
+            <div class="field" id="code-field">
+              <label for="code">Table code</label>
+              <input id="code" name="code" maxlength="6" placeholder="Empty for a new table" />
+            </div>
+          </div>
+          <p id="home-error" class="error" role="alert"></p>
+          <button id="join-button" class="primary" type="submit">Open a new table</button>
+          <button id="other-table" class="quiet" type="button" hidden>Go to a different table</button>
+        </form>
+        <p class="note">No accounts. A table disappears after an hour without play, or a few minutes after everyone leaves. Free and open source: <a href="https://github.com/Torgh/sprinttavern" target="_blank" rel="noopener">source code</a>.</p>
+      </section>
+    </main>
+
+    <div id="game" class="game" hidden>
+      <main class="stage" id="stage">
+        <header class="bar">
+          <span class="brand">Sprint Tavern</span>
+          <span class="code">Table <b id="room-code"></b></span>
+          <span class="spacer"></span>
+          <button id="copy-link" class="quiet" type="button">Copy invite link</button>
+          <button id="motion" class="quiet" type="button" aria-pressed="true">Animations on</button>
+          <button id="leave" class="quiet" type="button">Leave table</button>
+        </header>
+        <p id="connection" class="connection" role="status" hidden></p>
+        <section class="sign" aria-label="Current task">
+          <span>Round <b id="round"></b></span>
+          <form id="task-form">
+            <input id="task-input" maxlength="40" aria-label="Task number" placeholder="Task number" title="Use the task number only, not its description" />
+          </form>
+          <h1 id="task-name"></h1>
+        </section>
+        <div class="counters">
+          <ul id="seats" class="seats" aria-label="Players"></ul>
+        </div>
+      </main>
+      <section class="front">
+        <div class="verdict" aria-live="polite">
+          <p id="verdict-main" class="verdict-main"></p>
+          <p id="verdict-detail"></p>
+        </div>
+        <div class="hand-area" aria-label="Your hand" role="group">
+          <div id="hand" class="hand"></div>
+          <p id="hand-hint" class="hand-hint"></p>
+        </div>
+        <div id="host-actions" class="actions">
+          <button id="reveal" class="primary" type="button">Reveal cards</button>
+          <button id="next" class="primary" type="button">Next round</button>
+        </div>
+      </section>
+      <p id="toast" class="toast" role="alert" hidden></p>
+    </div>
+    <noscript>Sprint Tavern needs JavaScript.</noscript>
+  </body>
+</html>

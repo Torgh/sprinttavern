@@ -53,6 +53,8 @@ export class Connection {
       if (message.type === "state") {
         this.#retry = 0;
         this.handlers.onState(message.state);
+      } else if (message.type === "reaction") {
+        this.handlers.onReaction(message);
       } else if (message.type === "error") {
         this.handlers.onError(message.message);
       }

@@ -7,7 +7,7 @@
 
 [Quick start](#quick-start) · [How a round goes](#how-a-round-goes) · [On your phone](#on-your-phone) · [Host it yourself](#host-it-yourself) · [**Manual (wiki)**](https://github.com/Torgh/sprinttavern/wiki)
 
-<img src="docs/screenshot.png" alt="Twelve heroes sit behind two bar counters with their cards turned over. The average is 6.5, and the lowest and the highest card glow">
+<img src="docs/screenshot.png" alt="Twelve heroes sit behind two bar counters with their cards turned over. The average is 6.5, a purple kraken is still standing, and Lucy and Max are marked as the lowest and the highest">
 
 Free and open source, made for teams spread around the world. No accounts: a tag and a link are enough.
 
@@ -27,11 +27,19 @@ Free and open source, made for teams spread around the world. No accounts: a tag
 <table>
   <tr>
     <td width="50%" valign="top"><img src="docs/heroes.png" alt="Choosing a hero: sixteen portraits, the ones already at the table greyed out, and the picked one large in an arch"></td>
-    <td width="50%" valign="top"><img src="docs/playing.png" alt="Six heroes behind the bar, five cards face down and one still missing"></td>
+    <td width="50%" valign="top"><img src="docs/playing.png" alt="The keeper leads five heroes: four cards lie face down, one is missing, and a shadow waits next to the task"></td>
   </tr>
   <tr>
     <td align="center"><em>Who walks in?</em></td>
     <td align="center"><em>Still waiting for one card</em></td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top"><img src="docs/fight.png" alt="The cards of twelve players fly at a purple kraken called Madam Undertow"></td>
+    <td width="50%" valign="top"><img src="docs/duel.png" alt="Lucy the frog and Max the skeleton bard face each other with a 3 and a 13. Lucy is asked: why 3?"></td>
+  </tr>
+  <tr>
+    <td align="center"><em>The task shows its true face</em></td>
+    <td align="center"><em>The lowest and the highest explain</em></td>
   </tr>
 </table>
 

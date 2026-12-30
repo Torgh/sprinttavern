@@ -125,6 +125,33 @@ test("a monster survives a disagreement, a duel follows, and agreement slays it"
   await expect(ann.locator(".flying")).toHaveCount(0);
 });
 
+test("nothing covers the reactions while the team talks", async ({ browser, baseURL }) => {
+  const ann = await visitor(browser, baseURL!);
+  await sit(ann, "Ann", "Bramble");
+  const bob = await visitor(browser, baseURL!, new URL(ann.url()).pathname);
+  await sit(bob, "Bob", "Fizzwick");
+  // Even a corner under another button counts, so compare the boxes instead of trying a click.
+  const overlaps = (page: Page) =>
+    page.evaluate(() => {
+      const boxes = (selector: string) =>
+        [...document.querySelectorAll(selector)].map((e) => e.getBoundingClientRect()).filter((box) => box.width > 0);
+      const others = boxes("#host-actions button, #hand .card, .verdict");
+      return boxes("[data-reaction]").filter((a) =>
+        others.some((b) => a.left < b.right && b.left < a.right && a.top < b.bottom && b.top < a.bottom),
+      ).length;
+    });
+  expect(await overlaps(ann)).toBe(0);
+  await ann.getByRole("button", { name: "Animations on" }).click();
+  await ann.getByRole("button", { name: "Estimate too" }).click();
+  await ann.getByRole("button", { name: "3, Cellar Key" }).click();
+  expect(await overlaps(ann)).toBe(0);
+  await bob.getByRole("button", { name: "8, War Anvil" }).click();
+  await expect(ann.getByText("2 of 2 played")).toBeVisible();
+  await ann.getByRole("button", { name: "Reveal cards" }).click();
+  await expect(ann.getByRole("button", { name: "Skip without estimate" })).toBeVisible();
+  expect(await overlaps(ann)).toBe(0);
+});
+
 test("without animations the result appears at once", async ({ browser, baseURL }) => {
   const ann = await visitor(browser, baseURL!);
   await sit(ann, "Ann", "Bramble");

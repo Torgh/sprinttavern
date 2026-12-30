@@ -1,0 +1,23 @@
+Recordings used by Sprint Tavern. All of them were published under CC0 1.0
+(https://creativecommons.org/publicdomain/zero/1.0/), and were trimmed, levelled and converted to MP3.
+
+card-*, die-2                      Casino Audio by Kenney
+                                   https://opengameart.org/content/54-casino-sound-effects-cards-dice-chips
+die-1                              Wooden dice on wooden table by Wuzzy
+                                   https://opengameart.org/content/wooden-dice-on-wodden-table-roll
+drums                              Horde War Drums loop by William Hector
+                                   https://opengameart.org/content/horde-war-drums-loop
+applause                           Applause in a large hall or church by eXpl0it3r
+                                   https://opengameart.org/content/applause-in-a-large-hall-or-church
+cheer                              Crowd Shouting/Speaking Ambience by StarNinjas
+                                   https://opengameart.org/content/crowd-shoutingspeaking-ambience
+hit-3, hit-4, stomp, mug-*, bell, bottle
+                                    100 CC0 SFX by rubberduck
+                                   https://opengameart.org/content/100-cc0-sfx
+hit-1, hit-2, mimic, crack, pound  100 CC0 metal and wood SFX by rubberduck
+                                   https://opengameart.org/content/100-cc0-metal-and-wood-sfx
+slime, wyrm, coins, coin, tomato   80 CC0 RPG SFX by rubberduck
+                                   https://opengameart.org/content/80-cc0-rpg-sfx
+rat, ogre, kraken, fog, cry-*, burp-*, feast-*
+                                   80 CC0 creature SFX by rubberduck
+                                   https://opengameart.org/content/80-cc0-creature-sfx

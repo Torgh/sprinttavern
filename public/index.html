@@ -52,35 +52,88 @@
           <span class="code">Table <b id="room-code"></b></span>
           <span class="spacer"></span>
           <button id="copy-link" class="quiet" type="button">Copy invite link</button>
+          <button id="open-trophies" class="quiet" type="button">Trophies <b id="trophy-count">0</b></button>
+          <button id="sound" class="quiet" type="button" aria-pressed="false">Sound off</button>
           <button id="motion" class="quiet" type="button" aria-pressed="true">Animations on</button>
           <button id="leave" class="quiet" type="button">Leave table</button>
         </header>
         <p id="connection" class="connection" role="status" hidden></p>
-        <section class="sign" aria-label="Current task">
-          <span>Round <b id="round"></b></span>
-          <form id="task-form">
-            <input id="task-input" maxlength="40" aria-label="Task number" placeholder="Task number" title="Use the task number only, not its description" />
-          </form>
-          <h1 id="task-name"></h1>
+        <div class="scene">
+          <section class="sign" aria-label="Current task">
+            <span>Round <b id="round"></b><span id="attempt"></span></span>
+            <form id="task-form">
+              <input id="task-input" maxlength="40" aria-label="Task number" placeholder="Task number" title="Use the task number only, not its description" />
+            </form>
+            <h1 id="task-name"></h1>
+          </section>
+          <figure id="lair" class="lair">
+            <img id="lair-monster" src="/monsters/shadow.svg" alt="" />
+            <figcaption><b id="lair-name"></b><span id="lair-title"></span><span id="lair-status"></span></figcaption>
+          </figure>
+        </div>
+        <section id="duel" class="duel" aria-label="Duel" hidden>
+          <p id="duel-turn" class="duel-turn" role="status"></p>
+          <div class="duelists"></div>
+          <div class="duel-clock" aria-hidden="true"><b id="duel-time"></b><div><i id="duel-left"></i></div></div>
         </section>
-        <div class="counters">
+        <div id="counters" class="counters">
           <ul id="seats" class="seats" aria-label="Players"></ul>
         </div>
       </main>
-      <section class="front">
-        <div class="verdict" aria-live="polite">
-          <p id="verdict-main" class="verdict-main"></p>
-          <p id="verdict-detail"></p>
+      <section id="front" class="front">
+        <div class="side">
+          <div class="verdict" aria-live="polite">
+            <p id="verdict-main" class="verdict-main"></p>
+            <p id="verdict-detail"></p>
+          </div>
+          <div class="reactions" role="group" aria-label="Reactions">
+            <button class="quiet" type="button" data-reaction="mug" title="Cheers" aria-label="Cheers"><img src="/emotes/mug.svg" alt="" /></button>
+            <button class="quiet" type="button" data-reaction="die" title="Roll a die" aria-label="Roll a die"><img src="/emotes/die.svg" alt="" /></button>
+            <button class="quiet" type="button" data-reaction="cry" title="Battle cry" aria-label="Battle cry"><img src="/emotes/cry.svg" alt="" /></button>
+            <button class="quiet" type="button" data-reaction="feast" title="Feast" aria-label="Feast"><img src="/emotes/feast.svg" alt="" /></button>
+            <button class="quiet" type="button" data-reaction="burp" title="Burp" aria-label="Burp"><img src="/emotes/burp.svg" alt="" /></button>
+            <button class="quiet" type="button" data-reaction="pound" title="Pound the bar" aria-label="Pound the bar"><img src="/emotes/pound.svg" alt="" /></button>
+            <button class="quiet" type="button" data-reaction="coin" title="Toss a coin" aria-label="Toss a coin"><img src="/emotes/coin.svg" alt="" /></button>
+            <button class="quiet" type="button" data-reaction="bottle" title="Smash a bottle" aria-label="Smash a bottle"><img src="/emotes/bottle.svg" alt="" /></button>
+            <button class="quiet" type="button" data-reaction="tomato" title="Throw a tomato at the monster" aria-label="Throw a tomato at the monster"><img src="/emotes/tomato.svg" alt="" /></button>
+          </div>
         </div>
         <div class="hand-area" aria-label="Your hand" role="group">
+          <p id="hand-title" class="hand-title"></p>
           <div id="hand" class="hand"></div>
           <p id="hand-hint" class="hand-hint"></p>
         </div>
-        <div id="host-actions" class="actions">
-          <button id="reveal" class="primary" type="button">Reveal cards</button>
-          <button id="next" class="primary" type="button">Next round</button>
+        <div class="command">
+          <ol id="steps" class="steps" aria-label="Steps of this task">
+            <li>Vote</li>
+            <li>Discuss</li>
+            <li>Estimate</li>
+          </ol>
+          <div id="host-actions" class="actions">
+            <button id="reveal" class="primary" type="button">Reveal cards</button>
+            <button id="pass" class="primary" type="button">Next speaker</button>
+            <button id="start-duel" class="primary" type="button">Let them explain (1 min)</button>
+            <button id="again" class="primary" type="button">Vote again</button>
+            <button id="next" class="primary" type="button">Next task</button>
+            <button id="keeper-plays" class="quiet" type="button"></button>
+          </div>
         </div>
       </section>
+      <div id="arena" class="arena" aria-hidden="true" hidden>
+        <div class="arena-dark"></div>
+        <div class="arena-show">
+          <img id="arena-monster" src="/monsters/shadow.svg" alt="" />
+          <p id="arena-banner" class="arena-banner"></p>
+          <div id="arena-effects" class="arena-effects"></div>
+          <p class="arena-skip">Click or press Esc to skip</p>
+        </div>
+      </div>
+      <dialog id="trophies" class="trophies" aria-labelledby="trophies-title">
+        <h2 id="trophies-title">The trophy wall</h2>
+        <p id="trophies-total"></p>
+        <ul id="trophy-list"></ul>
+        <form method="dialog"><button class="primary">Back to the bar</button></form>
+      </dialog>
       <p id="toast" class="toast" role="alert" hidden></p>
     </div>
     <noscript>Sprint Tavern needs JavaScript.</noscript>

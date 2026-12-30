@@ -29,6 +29,15 @@ test("two people estimate a task", async ({ browser, baseURL }) => {
   const bob = await visitor(browser, baseURL!, new URL(ann.url()).pathname);
   await expect(bob.getByRole("radio", { name: "Taken" })).toBeDisabled();
   await sit(bob, "Bob", "Fizzwick");
+  const cid = await visitor(browser, baseURL!, new URL(ann.url()).pathname);
+  await sit(cid, "Cid", "Tick");
+  await expect(ann.getByRole("button", { name: "5, Oak Shield" })).toBeHidden(); // The keeper only leads.
+  await expect(bob.getByRole("button", { name: "Estimate too" })).toBeHidden();
+  await ann.getByRole("button", { name: "Estimate too" }).click();
+  await ann.getByRole("button", { name: "5, Oak Shield" }).click();
+  await expect(bob.getByText("1 of 3 played")).toBeVisible();
+  await ann.getByRole("button", { name: "Only lead" }).click();
+  await expect(bob.getByText("0 of 2 played")).toBeVisible();
 
   await ann.getByLabel("Task number").fill("ABC-42");
   await ann.getByLabel("Task number").press("Enter");
@@ -39,14 +48,95 @@ test("two people estimate a task", async ({ browser, baseURL }) => {
   await expect(seat(ann, "Bob").getByRole("img", { name: "Played 8" })).toHaveCount(0);
   await expect(bob.getByRole("button", { name: "Reveal cards" })).toBeHidden();
 
-  await ann.getByRole("button", { name: "5, Oak Shield" }).click();
+  await cid.getByRole("button", { name: "5, Oak Shield" }).click();
   await expect(ann.getByText("2 of 2 played")).toBeVisible();
   await ann.getByRole("button", { name: "Reveal cards" }).click();
   await expect(bob.getByText("Average 6.5")).toBeVisible();
-  await expect(seat(bob, "Ann").getByRole("img", { name: "Played 5" })).toBeVisible();
+  await expect(seat(bob, "Cid").getByRole("img", { name: "Played 5" })).toBeVisible();
 
-  await ann.getByRole("button", { name: "Next round" }).click();
+  // Without full agreement the keeper may choose the final estimate, and change it.
+  await expect(bob.getByRole("button", { name: "5, Oak Shield" })).toBeDisabled();
+  await expect(ann.getByRole("button", { name: "Not sure, Clouded Orb" })).toBeDisabled();
+  await ann.getByRole("button", { name: "8, War Anvil" }).click();
+  await expect(bob.getByText("Final estimate 8")).toBeVisible();
+  await ann.getByRole("button", { name: "5, Oak Shield" }).click();
+  await expect(bob.getByText("Final estimate 5")).toBeVisible();
+  await expect(bob.locator("#lair")).toContainText("Slain");
+  await expect(bob.getByRole("button", { name: "Trophies 1" })).toBeVisible();
+
+  await ann.getByRole("button", { name: "Next task" }).click();
   await expect(bob.getByText("0 of 2 played")).toBeVisible();
+  await expect(ann.getByRole("button", { name: "5, Oak Shield" })).toBeHidden();
+});
+
+test("a monster survives a disagreement, a duel follows, and agreement slays it", async ({ browser, baseURL }) => {
+  const ann = await visitor(browser, baseURL!);
+  await sit(ann, "Ann", "Bramble");
+  const bob = await visitor(browser, baseURL!, new URL(ann.url()).pathname);
+  await sit(bob, "Bob", "Fizzwick");
+  const cid = await visitor(browser, baseURL!, new URL(ann.url()).pathname);
+  await sit(cid, "Cid", "Tick");
+  await expect(bob.getByText("Something stirs")).toBeVisible();
+
+  await cid.getByRole("button", { name: "1, Tallow Candle" }).click();
+  await bob.getByRole("button", { name: "13, Dragon Eye" }).click();
+  await expect(ann.getByText("2 of 2 played")).toBeVisible();
+  await expect(ann.getByText("Something stirs")).toBeVisible();
+  await ann.getByRole("button", { name: "Reveal cards" }).click();
+  await expect(bob.locator("#arena-monster")).toBeVisible();
+  await bob.keyboard.press("Escape");
+  await expect(bob.locator("#arena-monster")).toBeHidden();
+  await expect(bob.locator("#lair")).toContainText("Madam Undertow");
+  await expect(ann.locator("#arena-monster")).toBeHidden(); // It ends by itself as well.
+
+  await expect(bob.getByText("Cid says 1, Bob says 13. Hear them out.")).toBeVisible();
+  await expect(seat(bob, "Cid")).toContainText("Lowest 1");
+  await expect(seat(bob, "Bob")).toContainText("Highest 13");
+  await expect(seat(bob, "Ann")).not.toContainText("est");
+  await expect(bob.locator("#steps [aria-current]")).toHaveText("Discuss");
+  await expect(ann.getByRole("button", { name: "Next task" })).toBeHidden(); // Not before there is an estimate.
+  await expect(ann.getByRole("button", { name: "Skip without estimate" })).toBeVisible();
+  await expect(ann.getByText("Or decide yourself")).toBeVisible();
+  await expect(ann.locator("#host-actions .primary:visible")).toHaveText("Let them explain (1 min)");
+  await ann.getByRole("button", { name: "Let them explain" }).click();
+  await expect(bob.getByText("Cid, why 1?")).toBeVisible();
+  await ann.getByRole("button", { name: "Next speaker" }).click();
+  await expect(bob.getByText("Bob, why 13?")).toBeVisible();
+  await expect(bob.getByRole("button", { name: "Finish" })).toBeHidden();
+  await ann.getByRole("button", { name: "Finish" }).click();
+  await expect(bob.locator("#duel")).toBeHidden();
+  await expect(ann.locator("#host-actions .primary:visible")).toHaveText("Vote again");
+
+  await ann.getByRole("button", { name: "Vote again" }).click();
+  await expect(bob.getByText("0 of 2 played")).toBeVisible();
+  for (const page of [cid, bob]) await page.getByRole("button", { name: "5, Oak Shield" }).click();
+  await expect(ann.getByText("2 of 2 played")).toBeVisible();
+  await ann.getByRole("button", { name: "Reveal cards" }).click();
+  await expect(bob.getByText("The table agrees. Gorbo is slain.")).toBeVisible();
+  await expect(ann.getByRole("button", { name: "Vote again" })).toBeHidden();
+  await bob.getByRole("button", { name: "Trophies 1" }).click();
+  await expect(bob.getByRole("dialog")).toContainText("1 slain, worth 5 points");
+  await bob.getByRole("button", { name: "Back to the bar" }).click();
+
+  await bob.getByRole("button", { name: "Battle cry" }).click();
+  await expect(seat(ann, "Bob")).toContainText("Hold my wrench!");
+  await cid.getByRole("button", { name: "Throw a tomato at the monster" }).click();
+  await expect(ann.locator(".flying").first()).toBeVisible();
+  await expect(ann.locator(".flying")).toHaveCount(0);
+});
+
+test("without animations the result appears at once", async ({ browser, baseURL }) => {
+  const ann = await visitor(browser, baseURL!);
+  await sit(ann, "Ann", "Bramble");
+  await ann.getByRole("button", { name: "Animations on" }).click();
+  await ann.getByRole("button", { name: "Sound off" }).click();
+  await expect(ann.getByRole("button", { name: "Sound on" })).toBeVisible();
+  const bob = await visitor(browser, baseURL!, new URL(ann.url()).pathname);
+  await sit(bob, "Bob", "Fizzwick");
+  await bob.getByRole("button", { name: "Not sure, Clouded Orb" }).click();
+  await ann.getByRole("button", { name: "Reveal cards" }).click();
+  await expect(ann.getByText("It slipped away in the fog")).toBeVisible();
+  await expect(ann.locator("#arena-monster")).toBeHidden();
 });
 
 test("a refresh keeps the seat, and leaving hands over the tavern", async ({ browser, baseURL }) => {

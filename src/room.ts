@@ -93,6 +93,29 @@ export class Room extends DurableObject<Env> {
           case "next":
             game.nextRound(state, playerId, now);
             break;
+          case "decide":
+            game.decide(state, playerId, message.card, now);
+            break;
+          case "again":
+            game.playAgain(state, playerId, now);
+            break;
+          case "duel":
+            game.startDuel(state, playerId, now);
+            break;
+          case "pass":
+            game.passTurn(state, playerId, message.from, now);
+            break;
+          case "react": {
+            const { reaction } = message;
+            if (!game.react(state, playerId, reaction, now)) return;
+            // Passing things: they are shown once and never stored.
+            const roll = reaction === "die" ? 1 + Math.floor(Math.random() * 20) : null;
+            this.sendToSeated({ type: "reaction", playerId, reaction, roll });
+            return;
+          }
+          case "keeper-plays":
+            game.setKeeperPlays(state, playerId, message.plays, now);
+            break;
           case "task":
             game.setTask(state, playerId, message.task, now);
             break;
@@ -190,10 +213,15 @@ export class Room extends DurableObject<Env> {
 
   private broadcast(): void {
     if (!this.state) return;
+    const now = Date.now();
     for (const ws of this.ctx.getWebSockets()) {
       const playerId = playerOf(ws);
-      if (playerId) send(ws, { type: "state", state: game.viewFor(this.state, playerId) });
+      if (playerId) send(ws, { type: "state", state: game.viewFor(this.state, playerId, now) });
     }
+  }
+
+  private sendToSeated(message: unknown): void {
+    for (const ws of this.ctx.getWebSockets()) if (playerOf(ws)) send(ws, message);
   }
 }
 
